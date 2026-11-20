@@ -43,6 +43,8 @@ export default function TherapieDetail() {
   }, [slug, boundModule, boundLoading, loadModules]);
 
   const module = boundModule ?? fallbackModule;
+  
+  console.log({ module,boundModule, fallbackModule, slug, pageKey });
 
   const title =
     module?.title ??
@@ -70,6 +72,8 @@ export default function TherapieDetail() {
   const activeAudioUrl = useSimple
     ? (module?.audio_simple_url ?? module?.audio_url ?? null)
     : (module?.audio_url ?? null);
+
+  
 
   const videoUrl = module?.file_url ?? null;
   const hasVideo = !!videoUrl;

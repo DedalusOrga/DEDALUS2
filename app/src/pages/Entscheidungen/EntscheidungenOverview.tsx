@@ -4,6 +4,7 @@ import ChatIcon from "../../assets/token_chat.svg";
 import SignpostIcon from "../../assets/signpost.svg";
 import ClipboardIcon from "../../assets/clipboard.svg";
 import EntscheidungenImage from "../../assets/entscheidungen.jpg";
+import { PageTitle } from "../../components/atoms/PageTitle";
 
 type Decision = {
   id: string;
@@ -45,9 +46,7 @@ export default function InformationenOverview() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 md:px-8 md:py-10">
       {/* Titel */}
-      <h1 className="mb-8 text-2xl font-extrabold text-emerald-900 sm:text-3xl md:text-4xl md:mb-10">
-        Entscheidungen
-      </h1>
+      <PageTitle className="mb-10">Entscheidungen</PageTitle>
 
       {/* Grid */}
       <div className="mt-6 sm:mt-8">

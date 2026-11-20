@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../infrastructure/supabase/client";
+import { PageTitle } from "../../components/atoms/PageTitle";
 
 type CardRow = {
   id: string;
@@ -78,9 +79,7 @@ export default function PatientenPerspektiveOverview() {
         </button>
 
         <div className="mx-auto max-w-6xl px-6 py-10">
-          <h1 className="mb-10 text-3xl font-extrabold text-emerald-900">
-            Patient*innen-perspektive
-          </h1>
+          <PageTitle className="mb-10">Patient*innen-perspektive</PageTitle>
 
           {loading ? (
             <div className="text-emerald-900">Lade…</div>

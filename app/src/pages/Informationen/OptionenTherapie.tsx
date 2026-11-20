@@ -9,6 +9,7 @@ import sunAndSyringeIcon from "../../assets/sunAndSyringe.svg";
 import VirusAndSyringeIcon from "../../assets/virusAndSyringe.svg";
 import twoSyringesIcon from "../../assets/twoSyringes.svg";
 import arrowIcon from "../../assets/arrow.svg";
+import { PageTitle } from "../../components/atoms/PageTitle";
 
 type Therapy = {
   id: string;
@@ -104,9 +105,7 @@ export default function InformationenOverview() {
           <span className="text-base font-medium">Zurück</span>
         </button>
         <div className="mx-auto max-w-6xl px-6 py-10">
-          <h1 className="text-3xl font-extrabold text-emerald-900 mb-10">
-            Therapieoptionen
-          </h1>
+          <PageTitle className="mb-10">Therapieoptionen</PageTitle>
 
           {/* Grid */}
           <div className="mt-6 sm:mt-8">

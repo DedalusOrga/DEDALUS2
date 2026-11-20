@@ -7,6 +7,7 @@ import { useBoundContent } from "../../hooks/useBoundContent";
 import { makePageKey } from "../../utils/pageKey";
 import { MarkdownWithGlossary } from "../../glossary/MarkdownWithGlossary";
 import { AudioPlayer } from "../../components/AudioPlayer";
+import { PageTitle, SectionTitle } from "../../components/atoms/PageTitle";
 
 export default function WeiterfuehrendeInfoDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -86,9 +87,7 @@ export default function WeiterfuehrendeInfoDetail() {
         </button>
 
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <h1 className="text-2xl md:text-3xl font-semibold text-emerald-800">
-            {title}
-          </h1>
+          <SectionTitle>{title}</SectionTitle>
 
           <AudioPlayer audioUrl={activeAudioUrl} />
 

@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import StageIcon from "../../assets/icons/book.svg"; // später austauschen
 import CompareIcon from "../../assets/icons/book.svg"; // später austauschen
+import { PageTitle } from "../../components/atoms/PageTitle";
 
 export default function KrebsinformationenOverview() {
   const navigate = useNavigate();
@@ -47,9 +48,7 @@ export default function KrebsinformationenOverview() {
           <span className="text-base font-medium">Zurück</span>
         </button>
         <div className="mx-auto max-w-4xl px-4 py-10">
-          <h1 className="text-3xl font-extrabold text-emerald-900 mb-8">
-            Allgemeine Krebsinformationen
-          </h1>
+          <PageTitle className="mb-10">Allgemeine Krebsinformationen</PageTitle>
 
           <div className="grid gap-6 sm:grid-cols-2">
             {cards.map((card) => (

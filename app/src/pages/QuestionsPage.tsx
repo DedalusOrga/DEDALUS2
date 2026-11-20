@@ -7,6 +7,8 @@
  * - Dieser Aufbau dient als Startversion / Platzhalter
  */
 
+import { PageTitle } from "../components/atoms/PageTitle";
+
 export default function QuestionsPage() {
   // TODO: später dynamisch (z. B. aus Supabase / ContentModule wie TherapieDetail)
   // Wenn du Supabase Storage public nutzt, ist das typischerweise die public URL.
@@ -16,9 +18,7 @@ export default function QuestionsPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6">
-      <h1 className="text-3xl font-extrabold text-emerald-900">
-        Häufige Fragen und Antworten
-      </h1>
+      <PageTitle className="mb-10">Häufige Fragen und Antworten</PageTitle>
 
       <p className="text-base text-slate-800">
         Hier finden Sie Antworten auf häufige Fragen zur Nutzung der WebApp. Die

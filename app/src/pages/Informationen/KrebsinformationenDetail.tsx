@@ -5,6 +5,7 @@ import { useBoundContent } from "../../hooks/useBoundContent";
 import { makePageKey } from "../../utils/pageKey";
 import type { Module } from "../../components/admin/ModuleRenderer";
 import { MarkdownWithGlossary } from "../../glossary/MarkdownWithGlossary";
+import { PageTitle, SectionTitle } from "../../components/atoms/PageTitle";
 
 export default function KrebsinformationenDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -62,13 +63,13 @@ export default function KrebsinformationenDetail() {
           Zurück
         </button>
 
-        <div className="mb-8 flex items-center justify-between gap-4">
-          <h1 className="text-3xl font-semibold text-emerald-800">{title}</h1>
-
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <SectionTitle className="min-w-0">{title}</SectionTitle>
           <button
             type="button"
             onClick={() => setUseSimple((p) => !p)}
-            className="rounded-full bg-emerald-800 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-emerald-900"
+            aria-pressed={useSimple}
+            className="self-start shrink-0 whitespace-nowrap rounded-full bg-emerald-800 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-emerald-900 sm:self-auto"
           >
             {useSimple ? "Original" : "Vereinfachen"}
           </button>

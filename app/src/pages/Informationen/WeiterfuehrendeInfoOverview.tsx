@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { PageTitle } from "../../components/atoms/PageTitle";
 
 export default function WeiterfuehrendeInfoOverview() {
   const navigate = useNavigate();
@@ -44,9 +45,7 @@ export default function WeiterfuehrendeInfoOverview() {
           <span className="text-base font-medium">Zurück</span>
         </button>
         <div className="mx-auto max-w-6xl px-6 py-10">
-          <h1 className="mb-8 text-3xl font-extrabold text-emerald-900">
-            Weiterführende Informationen
-          </h1>
+          <PageTitle className="mb-10">Weiterführende Informationen</PageTitle>
 
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
@@ -60,7 +59,7 @@ export default function WeiterfuehrendeInfoOverview() {
               text-lg font-semibold text-slate-900
             "
               >
-                {item.title}
+                {item.title} 
               </button>
             ))}
           </div>

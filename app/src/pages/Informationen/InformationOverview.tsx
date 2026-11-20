@@ -8,6 +8,7 @@ import PatientIcon from "../../assets/icons/patient.svg";
 import LensIcon from "../../assets/icons/lens.svg";
 import HandshakeIcon from "../../assets/icons/handshake.svg";
 import InfoIcon from "../../assets/icons/info.svg";
+import { PageTitle } from "../../components/atoms/PageTitle";
 
 type InfoCard = {
   id: string;
@@ -67,9 +68,7 @@ export default function InformationOverview() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 md:px-8 md:py-10">
       {/* Titel – wird auf größeren Displays größer */}
-      <h1 className="mb-8 text-2xl font-extrabold text-emerald-900 sm:text-3xl md:text-4xl md:mb-10">
-        Informationen
-      </h1>
+      <PageTitle className="mb-10">Informationen</PageTitle>
 
       {/* Responsive Grid:
           Handy → 1 Spalte

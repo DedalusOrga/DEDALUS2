@@ -1,55 +1,94 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "../infrastructure/supabase/client";
+import { validatePassword } from "../utils/helperPassword";
+
+type Message = { type: "error" | "success"; text: string } | null;
+const REDIRECT_DELAY_MS = 1200;
 
 export default function Register() {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [password2, setPassword2] = useState("");
-  const [msg, setMsg] = useState<string | null>(null);
+  const [passwordConfirm, setPasswordConfirm] = useState("");
+  const [msg, setMsg] = useState<Message>(null);
   const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
   const navigate = useNavigate();
+  const redirectTimer = useRef<number | undefined>(undefined);
 
-  function validatePassword(pw: string): string | null {
-    if (pw.length < 12)
-      return "Das Passwort muss mindestens 12 Zeichen lang sein.";
-    if (!/[A-Z]/.test(pw))
-      return "Das Passwort muss mindestens einen Großbuchstaben enthalten.";
-    if (!/[a-z]/.test(pw))
-      return "Das Passwort muss mindestens einen Kleinbuchstaben enthalten.";
-    if (!/[0-9]/.test(pw))
-      return "Das Passwort muss mindestens eine Zahl enthalten.";
-    if (!/[!@#$%^&*(),.?":{}|<>_\-+=~]/.test(pw))
-      return "Das Passwort muss mindestens ein Sonderzeichen enthalten.";
-    return null;
-  }
+  // Cancel the pending redirect if the user leaves the page first.
+  useEffect(() => () => window.clearTimeout(redirectTimer.current), []);
 
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
+    if (busy || done) return;
     setMsg(null);
 
     const passwordError = validatePassword(password);
     if (passwordError) {
-      setMsg(passwordError);
-      setBusy(false);
+      setMsg({ type: "error", text: passwordError });
       return;
     }
+    if (password !== passwordConfirm) {
+      setMsg({ type: "error", text: "Die Passwörter stimmen nicht überein." });
+      return;
+    }
+    setBusy(true);
 
-    const { error } = await supabase.auth.signUp({ email, password });
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim().toLowerCase(),
+        password,
+        options: {
+          // Confirmation link returns to the current environment
+          // (localhost, dev preview or production), not always the Site URL.
+          emailRedirectTo: `${window.location.origin}/login`,
+          data: { full_name: name.trim() },
+        },
+      });
 
-    if (error) {
-      console.log("Supabase Signup Error:", error);
-      setMsg(
-        "Registrierung nicht möglich. Bitte prüfen Sie Ihre Zugangsberechtigung oder wenden Sie sich an den Studienleiter.",
+      if (error) {
+        if (import.meta.env.DEV) console.warn("Supabase Signup Error:", error);
+        setMsg({
+          type: "error",
+          text: "Registrierung nicht möglich. Bitte prüfen Sie Ihre Zugangsberechtigung oder wenden Sie sich an den Studienleiter.",
+        });
+        return;
+      }
+
+      // With email confirmation enabled there is no session yet. Supabase also
+      // returns a user with no identities when the email is already registered;
+      // we show the same text in both cases so we don't reveal which emails exist.
+      const needsConfirmation =
+        !data.session || data.user?.identities?.length === 0;
+
+      setDone(true);
+
+      if (needsConfirmation) {
+        setMsg({
+          type: "success",
+          text: "Fast geschafft! Bitte bestätigen Sie Ihre E-Mail-Adresse über den Link, den wir Ihnen gesendet haben.",
+        });
+        return;
+      }
+      setMsg({
+        type: "success",
+        text: "Konto erstellt! Sie werden zur Anmeldung weitergeleitet …",
+      });
+      redirectTimer.current = window.setTimeout(
+        () => navigate("/login"),
+        REDIRECT_DELAY_MS,
       );
+    } catch (error) {
+      if (import.meta.env.DEV) console.warn("Signup request failed:", error);
+      setMsg({
+        type: "error",
+        text: "Verbindung fehlgeschlagen. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+      });
+    } finally {
       setBusy(false);
-      return;
     }
-
-    setMsg("Konto erstellt! Bitte jetzt einloggen …");
-    setTimeout(() => navigate("/login"), 1200);
-    setBusy(false);
   }
 
   return (
@@ -65,7 +104,13 @@ export default function Register() {
       </p>
 
       {/* Nachricht (Fehler / Erfolg) */}
-      {msg && <p className="mb-4 text-sm font-semibold text-red-600">{msg}</p>}
+      {msg && (
+        <p
+          className={`mb-4 text-sm font-semibold ${msg.type === "error" ? "text-red-600" : "text-green-600"}`}
+        >
+          {msg.text}
+        </p>
+      )}
 
       {/* Formular */}
       <form
@@ -74,9 +119,15 @@ export default function Register() {
       >
         {/* Name – falls du ihn wirklich brauchst */}
         <div className="flex flex-col w-full">
-          <label className="mb-1 font-bold text-slate-900">Name</label>
+          <label htmlFor="name" className="mb-1 font-bold text-slate-900">
+            Name
+          </label>
           <input
+            id="name"
             type="text"
+            name="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
             className="w-full border-2 border-emerald-800 rounded-full px-4 py-2 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -125,8 +176,8 @@ export default function Register() {
             id="passwordConfirm"
             name="passwordConfirm"
             type="password"
-            value={password2}
-            onChange={(e) => setPassword2(e.target.value)}
+            value={passwordConfirm}
+            onChange={(e) => setPasswordConfirm(e.target.value)}
             className="w-full border-2 border-emerald-800 rounded-full px-4 py-2 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500"
             required
           />
@@ -135,7 +186,7 @@ export default function Register() {
         {/* Button */}
         <button
           type="submit"
-          disabled={busy}
+          disabled={busy || done}
           className="w-full bg-emerald-900 hover:bg-emerald-950 text-white font-bold py-3 rounded-full mt-2 transition disabled:opacity-60"
         >
           {busy ? "Lädt…" : "Registrieren"}
